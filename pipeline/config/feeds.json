@@ -1,0 +1,23 @@
+[
+  {"press": "이데일리", "urls": ["https://rss.edaily.co.kr/stock_news.xml", "https://rss.edaily.co.kr/world_news.xml", "https://rss.edaily.co.kr/enterprise_news.xml"]},
+  {"press": "연합인포맥스", "urls": ["https://news.einfomax.co.kr/rss/S1N21.xml", "https://news.einfomax.co.kr/rss/S1N16.xml", "https://news.einfomax.co.kr/rss/allArticle.xml"]},
+  {"press": "한국경제", "urls": ["https://www.hankyung.com/feed/finance", "https://www.hankyung.com/feed/international", "https://www.hankyung.com/feed/it", "https://www.hankyung.com/feed/economy"]},
+  {"press": "매일경제", "urls": ["https://www.mk.co.kr/rss/50200011/", "https://www.mk.co.kr/rss/30300018/", "https://www.mk.co.kr/rss/50100032/", "https://www.mk.co.kr/rss/30000001/"]},
+  {"press": "조선비즈", "urls": ["https://biz.chosun.com/arc/outboundfeeds/rss/category/stock/?outputType=xml", "https://biz.chosun.com/arc/outboundfeeds/rss/category/international/?outputType=xml", "https://biz.chosun.com/arc/outboundfeeds/rss/category/it-science/?outputType=xml"]},
+  {"press": "SBS", "urls": ["https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=02&plink=RSSREADER"]},
+  {"press": "서울경제", "urls": ["https://www.sedaily.com/rss/finance", "https://www.sedaily.com/rss/international", "https://www.sedaily.com/rss/economy"]},
+  {"press": "아시아경제", "urls": ["https://www.asiae.co.kr/rss/stock.htm", "https://www.asiae.co.kr/rss/world.htm"]},
+  {"press": "머니투데이", "urls": ["https://rss.mt.co.kr/mt_news.xml"]},
+  {"press": "파이낸셜뉴스", "urls": ["https://www.fnnews.com/rss/r20/fn_realnews_stock.xml", "https://www.fnnews.com/rss/r20/fn_realnews_international.xml", "https://www.fnnews.com/rss/r20/fn_realnews_it.xml"]},
+  {"press": "뉴시스", "urls": ["https://www.newsis.com/RSS/international.xml", "https://www.newsis.com/RSS/economy.xml"]},
+  {"press": "인포스탁데일리", "urls": ["https://www.infostockdaily.co.kr/rss/allArticle.xml"]},
+  {"press": "초이스경제", "urls": ["https://www.choicenews.co.kr/rss/allArticle.xml"]},
+  {"press": "핀포인트뉴스", "urls": ["https://www.pinpointnews.co.kr/rss/allArticle.xml"]},
+  {"press": "오피니언뉴스", "urls": ["https://www.opinionnews.co.kr/rss/allArticle.xml"]},
+  {"press": "이코노믹리뷰", "urls": ["https://www.econovill.com/rss/allArticle.xml"]},
+  {"press": "디지털투데이", "urls": ["https://www.digitaltoday.co.kr/rss/allArticle.xml"]},
+  {"press": "AI타임스", "urls": ["https://www.aitimes.com/rss/allArticle.xml"]},
+  {"press": "디일렉", "urls": ["https://www.thelec.kr/rss/allArticle.xml"]},
+  {"press": "지디넷코리아", "urls": ["https://feeds.feedburner.com/zdkorea"]},
+  {"press": "전자신문", "urls": ["https://rss.etnews.com/Section901.xml"]}
+]

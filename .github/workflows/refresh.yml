@@ -1,0 +1,123 @@
+name: 매시간 갱신
+
+on:
+  schedule:
+    - cron: "37 * * * *" # 매시 37분. 한국 시간 06:37 실행이 아침 알림을 보낸다
+  workflow_dispatch:
+
+permissions:
+  contents: write # 하루치 기록을 data 브랜치에 저장
+  pages: write
+  id-token: write
+  actions: write # 예약 실행이 꺼지지 않게 유지
+
+concurrency:
+  group: refresh
+
+env:
+  MODEL_URL: https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/8903cb408c7df39cde2ed15fac397e6d7be92951/gemma-4-E4B-it-Q4_0.gguf
+  MODEL_SHA256: a555b900214b477d8880e7832e0b8925e139b0159640036b09fe472b6f2097f2
+
+jobs:
+  # 설정을 마치기 전에 매시간 실패 메일이 오지 않게, 비밀번호가 없으면 여기서 멈춘다
+  ready:
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      ok: ${{ steps.check.outputs.ok }}
+    steps:
+      - id: check
+        run: |
+          if [ -n "$SITE_PASSWORD" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning title=아직 시작 전::Secrets에 SITE_PASSWORD를 저장하면 갱신을 시작해요"
+          fi
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+
+  refresh:
+    needs: ready
+    if: needs.ready.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/configure-pages@v6
+        id: pages
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: 저장해 둔 판정 모델 꺼내기
+        uses: actions/cache@v6
+        id: model
+        with:
+          path: model.gguf
+          key: gemma-4-e4b-it-q4_0-8903cb4
+
+      - name: 판정 모델 내려받기 (처음 한 번, 4.6GB)
+        if: steps.model.outputs.cache-hit != 'true'
+        continue-on-error: true # 받지 못해도 뉴스 판정만 빼고 갱신한다
+        run: |
+          curl -fsSL --retry 3 -o model.part "$MODEL_URL"
+          echo "$MODEL_SHA256  model.part" | sha256sum -c
+          mv model.part model.gguf
+
+      - name: 데이터 갱신
+        run: python -m pipeline.run
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ALPHAVANTAGE_KEY: ${{ secrets.ALPHAVANTAGE_KEY }}
+          FMP_KEY: ${{ secrets.FMP_KEY }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out/site
+
+      - uses: actions/deploy-pages@v5
+        id: deploy
+
+      # 배포한 뒤에 보내야 다음 실행이 오늘 이미 보낸 것을 안다
+      - name: 아침 알림
+        if: hashFiles('out/alert.json') != ''
+        continue-on-error: true
+        run: python -m pipeline.notify out/alert.json
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+
+      - name: 하루치 기록 보관
+        if: hashFiles('out/daily/*.json') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin data > /dev/null; then
+            git fetch --depth 1 origin data
+            git worktree add -B data ../data FETCH_HEAD
+          else
+            git worktree add --orphan -b data ../data
+          fi
+          cp out/daily/*.json ../data/
+          cd ../data
+          git add .
+          git commit -m "하루치 기록"
+          git push origin data
+
+      # 공개 저장소의 예약 실행은 60일 동안 활동이 없으면 꺼진다
+      - name: 예약 실행 유지
+        if: github.event_name == 'schedule'
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

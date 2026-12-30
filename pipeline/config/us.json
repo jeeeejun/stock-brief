@@ -1,0 +1,71 @@
+{
+  "index": "SPY",
+  "sectors": [
+    {"id": "tech", "name": "기술", "hint": "반도체·소프트웨어", "gics": "Information Technology", "etf": "XLK", "stocks": [
+      {"symbol": "NVDA", "name": "엔비디아", "name_en": "NVIDIA", "include": ["엔비디아", "NVIDIA"], "include_en": ["Nvidia"]},
+      {"symbol": "AAPL", "name": "애플", "name_en": "Apple", "include": ["(?<!파인)애플(?!망고|수박|민트|힙|하우스|사이다)"], "include_en": ["Apple"]},
+      {"symbol": "MSFT", "name": "마이크로소프트", "name_en": "Microsoft", "include": ["마이크로소프트", "(?<![A-Za-z])MS(?![A-Za-z])"], "exclude": ["저축은행"], "include_en": ["Microsoft"]},
+      {"symbol": "AVGO", "name": "브로드컴", "name_en": "Broadcom", "include": ["브로드컴"], "include_en": ["Broadcom"]}
+    ]},
+    {"id": "comm", "name": "통신·미디어", "hint": "인터넷·방송", "gics": "Communication Services", "etf": "XLC", "stocks": [
+      {"symbol": "GOOGL", "name": "알파벳(구글)", "name_en": "Alphabet", "include": ["구글", "알파벳(?! ?순)"], "include_en": ["Alphabet", "Google"]},
+      {"symbol": "META", "name": "메타", "name_en": "Meta Platforms", "include": ["(?<![가-힣])메타(?:플랫폼스?)?(?=$|[^가-힣]|(?:가|는|의|도|와|를|에|에서|로|만|발|표|보다|까지|부터)(?![가-힣]))"], "exclude": ["메타 분석"], "include_en": ["\\bMeta\\b", "Facebook"]},
+      {"symbol": "NFLX", "name": "넷플릭스", "name_en": "Netflix", "include": ["넷플릭스"], "include_en": ["Netflix"]},
+      {"symbol": "DIS", "name": "디즈니", "name_en": "Disney", "include": ["디즈니"], "include_en": ["Disney"]}
+    ]},
+    {"id": "cons", "name": "경기소비재", "hint": "자동차·쇼핑·외식", "gics": "Consumer Discretionary", "etf": "XLY", "stocks": [
+      {"symbol": "AMZN", "name": "아마존", "name_en": "Amazon", "include": ["아마존(?!강|식)"], "exclude": ["열대우림", "원주민", "밀림"], "include_en": ["Amazon"]},
+      {"symbol": "TSLA", "name": "테슬라", "name_en": "Tesla", "include": ["테슬라"], "include_en": ["Tesla"]},
+      {"symbol": "HD", "name": "홈디포", "name_en": "Home Depot", "include": ["홈디포"], "include_en": ["Home Depot"]},
+      {"symbol": "MCD", "name": "맥도날드", "name_en": "McDonald's", "include": ["맥도날드"], "include_en": ["McDonald"]}
+    ]},
+    {"id": "staples", "name": "필수소비재", "hint": "마트·식품·생활용품", "gics": "Consumer Staples", "etf": "XLP", "stocks": [
+      {"symbol": "WMT", "name": "월마트", "name_en": "Walmart", "include": ["월마트"], "include_en": ["Walmart"]},
+      {"symbol": "COST", "name": "코스트코", "name_en": "Costco", "include": ["코스트코"], "include_en": ["Costco"]},
+      {"symbol": "PG", "name": "P&G", "name_en": "Procter & Gamble", "include": ["P&G", "프록터"], "include_en": ["Procter", "\\bP&G\\b"]},
+      {"symbol": "KO", "name": "코카콜라", "name_en": "Coca-Cola", "include": ["코카콜라"], "include_en": ["Coca-Cola", "\\bCoke\\b"]}
+    ]},
+    {"id": "fin", "name": "금융", "hint": "은행·카드", "gics": "Financials", "etf": "XLF", "stocks": [
+      {"symbol": "BRK.B", "name": "버크셔해서웨이", "name_en": "Berkshire Hathaway", "include": ["버크셔"], "include_en": ["Berkshire"]},
+      {"symbol": "JPM", "name": "JP모건", "name_en": "JPMorgan Chase", "include": ["JP모[건간]", "(?<![A-Za-z])JPM(?![A-Za-z])", "다이먼"], "exclude": ["목표가", "목표주가", "투자의견", "브랜드평판", "콘퍼런스", "컨퍼런스"], "include_en": ["JPMorgan", "JP Morgan"]},
+      {"symbol": "V", "name": "비자", "name_en": "Visa", "include": ["(?<![가-힣])비자(?=$|[^가-힣]|(?:가|는|의|도|와|를|에|에서|로|만|발|표|보다|까지|부터)(?![가-힣]))", "비자카드"], "exclude": ["발급", "면제", "심사", "신청", "수수료", "취소", "입국", "이민", "유학", "취업", "H-1B", "무비자", "대사관", "체류", "관광", "여행"], "include_en": ["\\bVisa\\b"]},
+      {"symbol": "MA", "name": "마스터카드", "name_en": "Mastercard", "include": ["마스터카드"], "include_en": ["Mastercard"]}
+    ]},
+    {"id": "health", "name": "헬스케어", "hint": "제약·바이오", "gics": "Health Care", "etf": "XLV", "stocks": [
+      {"symbol": "LLY", "name": "일라이릴리", "name_en": "Eli Lilly", "include": ["일라이 ?릴리", "(?<![가-힣])릴리(?![가-힣])"], "include_en": ["Lilly"]},
+      {"symbol": "JNJ", "name": "존슨앤드존슨", "name_en": "Johnson & Johnson", "include": ["존슨앤드?존슨", "J&J"], "include_en": ["Johnson & Johnson", "\\bJ&J\\b"]},
+      {"symbol": "ABBV", "name": "애브비", "name_en": "AbbVie", "include": ["애브비"], "include_en": ["AbbVie"]},
+      {"symbol": "MRK", "name": "머크", "name_en": "Merck", "include": ["(?<![가-힣])머크(?!사)", "MSD", "키트루다"], "exclude": ["독일 머크", "한국머크"], "include_en": ["Merck"]}
+    ]},
+    {"id": "indu", "name": "산업재", "hint": "항공·기계·방산", "gics": "Industrials", "etf": "XLI", "stocks": [
+      {"symbol": "GE", "name": "GE에어로스페이스", "name_en": "GE Aerospace", "include": ["GE ?에어로"], "include_en": ["GE Aerospace", "General Electric"]},
+      {"symbol": "RTX", "name": "RTX(레이시온)", "name_en": "RTX", "include": ["레이시온", "(?<![A-Za-z])RTX(?! ?\\d)"], "exclude": ["지포스", "그래픽", "엔비디아", "노트북", "게이밍"], "include_en": ["\\bRTX\\b", "Raytheon"]},
+      {"symbol": "CAT", "name": "캐터필러", "name_en": "Caterpillar", "include": ["캐터필러"], "include_en": ["Caterpillar"]},
+      {"symbol": "GEV", "name": "GE버노바", "name_en": "GE Vernova", "include": ["GE ?버노바"], "include_en": ["Vernova"]}
+    ]},
+    {"id": "energy", "name": "에너지", "hint": "석유·가스", "gics": "Energy", "etf": "XLE", "stocks": [
+      {"symbol": "XOM", "name": "엑손모빌", "name_en": "Exxon Mobil", "include": ["엑[손슨]모빌", "엑손"], "include_en": ["Exxon"]},
+      {"symbol": "CVX", "name": "셰브론", "name_en": "Chevron", "include": ["셰브[론런]", "쉐브론"], "include_en": ["Chevron"]},
+      {"symbol": "COP", "name": "코노코필립스", "name_en": "ConocoPhillips", "include": ["코노코 ?필립스"], "include_en": ["Conoco"]},
+      {"symbol": "VLO", "name": "발레로에너지", "name_en": "Valero Energy", "include": ["발레로 ?에너지"], "include_en": ["Valero"]}
+    ]},
+    {"id": "mat", "name": "소재", "hint": "화학·금속", "gics": "Materials", "etf": "XLB", "stocks": [
+      {"symbol": "LIN", "name": "린데", "name_en": "Linde", "include": ["(?<![가-힣])린데(?!만)"], "include_en": ["Linde"]},
+      {"symbol": "NEM", "name": "뉴몬트", "name_en": "Newmont", "include": ["뉴몬트"], "include_en": ["Newmont"]},
+      {"symbol": "SHW", "name": "셔윈윌리엄스", "name_en": "Sherwin-Williams", "include": ["셔윈"], "include_en": ["Sherwin"]},
+      {"symbol": "ECL", "name": "이콜랩", "name_en": "Ecolab", "include": ["이콜랩", "에코랩"], "include_en": ["Ecolab"]}
+    ]},
+    {"id": "reit", "name": "부동산", "hint": "리츠·데이터센터", "gics": "Real Estate", "etf": "XLRE", "stocks": [
+      {"symbol": "WELL", "name": "웰타워", "name_en": "Welltower", "include": ["웰타워"], "include_en": ["Welltower"]},
+      {"symbol": "PLD", "name": "프로로지스", "name_en": "Prologis", "include": ["프로로지스"], "include_en": ["Prologis"]},
+      {"symbol": "EQIX", "name": "에퀴닉스", "name_en": "Equinix", "include": ["[에이]퀴닉스"], "include_en": ["Equinix"]},
+      {"symbol": "AMT", "name": "아메리칸타워", "name_en": "American Tower", "include": ["아메리칸 ?타워"], "include_en": ["American Tower"]}
+    ]},
+    {"id": "util", "name": "전력·가스", "hint": "발전·송전", "gics": "Utilities", "etf": "XLU", "stocks": [
+      {"symbol": "NEE", "name": "넥스트에라에너지", "name_en": "NextEra Energy", "include": ["넥스트에라"], "include_en": ["NextEra"]},
+      {"symbol": "SO", "name": "서던컴퍼니", "name_en": "Southern Company", "include": ["서던 ?컴퍼니"], "include_en": ["Southern Co"]},
+      {"symbol": "DUK", "name": "듀크에너지", "name_en": "Duke Energy", "include": ["듀크 ?에너지"], "include_en": ["Duke Energy"]},
+      {"symbol": "CEG", "name": "콘스텔레이션에너지", "name_en": "Constellation Energy", "include": ["콘스텔레이션"], "exclude": ["브랜즈", "맥주"], "include_en": ["Constellation Energy"]}
+    ]}
+  ]
+}
